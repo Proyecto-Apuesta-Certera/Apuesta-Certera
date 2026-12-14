@@ -4,159 +4,163 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Apuesta Certera</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       height: 100%;
-      min-height: 100vh;
-      background: #252569;
+      background-color: #252569;
+      overflow: hidden;
       touch-action: none;
       overscroll-behavior: none;
       user-select: none;
       -webkit-user-select: none;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     #pantalla-inmersion {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       background: #0a0a0a;
-      color: white;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 2147483647;
+      z-index: 999999;
       cursor: pointer;
       font-family: sans-serif;
-      touch-action: none;
     }
 
-    #pantalla-inmersion h1 {
-      font-size: 24px;
-      letter-spacing: 2px;
-      text-align: center;
-      padding: 0 20px;
-    }
-
-    #pantalla-inmersion p {
-      font-size: 14px;
-      opacity: 0.6;
-      margin-top: 10px;
-      text-align: center;
-      padding: 0 20px;
-    }
+    #pantalla-inmersion h1 { font-size: 24px; letter-spacing: 2px; text-align: center; padding: 0 20px; }
+    #pantalla-inmersion p { font-size: 14px; opacity: 0.6; margin-top: 10px; text-align: center; padding: 0 20px; }
 
     #escenario {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background:
-        radial-gradient(circle at 22% 18%, rgba(120, 175, 255, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 80% 82%, rgba(92, 130, 255, 0.24) 0%, transparent 50%),
-        linear-gradient(180deg, #34348a 0%, #252569 52%, #19194a 100%);
-      overflow: hidden;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #35358f 0%, #252569 50%, #171747 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 28px;
-    }
-
-    #escenario::before {
-      content: "";
-      position: absolute;
-      top: -35%;
-      left: -10%;
-      width: 120%;
-      height: 65%;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 72%);
-      pointer-events: none;
+      gap: 32px;
+      padding: 20px;
     }
 
     #rectangulo-titulo {
-      position: relative;
-      z-index: 2;
-      padding: 18px 52px;
+      background: linear-gradient(180deg, #ff8585 0%, #ff6868 50%, #e64c4c 100%);
+      border: 2px solid rgba(255, 255, 255, 0.7);
       border-radius: 26px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 136, 136, 0.96) 0%,
-        #ff6868 48%,
-        #e04b4b 100%
-      );
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        0 14px 32px rgba(10, 10, 35, 0.45),
-        inset 0 2px 3px rgba(255, 255, 255, 0.75),
-        inset 0 -4px 10px rgba(145, 25, 25, 0.35);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #rectangulo-titulo::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 50%;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.48) 0%,
-        rgba(255, 255, 255, 0.12) 100%
-      );
-      border-radius: 24px 24px 50% 50% / 24px 24px 14px 14px;
-      pointer-events: none;
-    }
-
-    /* Letras delgadas en fuente Handwriting (#e88134) */
-    #titulo-principal {
-      position: relative;
-      z-index: 2;
-      font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-      font-size: clamp(38px, 6.5vw, 66px);
-      font-weight: 400;
-      letter-spacing: 1px;
-      line-height: 1.05;
+      padding: 20px 48px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.75);
       text-align: center;
+    }
+
+    #titulo-principal {
+      font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+      font-size: clamp(32px, 6vw, 58px);
+      font-weight: 300;
       color: #e88134;
-      text-shadow: 0 2px 8px rgba(85, 18, 10, 0.38);
+      text-shadow: 0 2px 6px rgba(90, 20, 10, 0.45);
+      line-height: 1.1;
     }
 
     #fila-iconos {
-      position: relative;
-      z-index: 2;
       width: 100%;
-      max-width: 760px;
+      max-width: 720px;
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       align-items: center;
       justify-items: center;
-      padding: 0 24px;
-    }
-
-    .zona-izquierda {
-      width: 100%;
-      height: 1px;
     }
 
     .btn-icono {
-      position:
+      width: 100px;
+      height: 100px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(120,165,255,0.18) 50%, rgba(40,65,170,0.3) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #ffffff;
+      font-family: "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-icono:active { transform: scale(0.93); }
+    .btn-icono svg { width: 42px; height: 42px; stroke: #ffffff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-icono span { font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <main id="escenario">
+    <div id="rectangulo-titulo">
+      <h1 id="titulo-principal">Apuesta Certera</h1>
+    </div>
+
+    <div id="fila-iconos">
+      <div></div>
+
+      <button id="btn-poemas" class="btn-icono" type="button" aria-label="Poemas">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          <line x1="9" y1="7" x2="16" y2="7"></line>
+          <line x1="9" y1="11" x2="16" y2="11"></line>
+          <line x1="9" y1="15" x2="13" y2="15"></line>
+        </svg>
+        <span>Poemas</span>
+      </button>
+
+      <button id="btn-audio" class="btn-icono" type="button" aria-label="Audio">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        </svg>
+        <span>Audio</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const esTactilPrincipal = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      const esAgenteMovil = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      if (!(esTactilPrincipal || esAgenteMovil)) return;
+
+      const pantalla = document.createElement('div');
+      pantalla.id = 'pantalla-inmersion';
+      pantalla.innerHTML = '<h1>TOCAR PARA ENTRAR</h1><p>El proyecto requiere pantalla completa</p>';
+
+      function activarInmersion() {
+        const elem = document.documentElement;
+        const pedir = elem.requestFullscreen || elem.webkitRequestFullscreen;
+        if (pedir) {
+          pedir.call(elem).then(() => {
+            if (screen.orientation && screen.orientation.lock) {
+              screen.orientation.lock("landscape").catch(() => {});
+            }
+          }).catch(() => {});
+        }
+        pantalla.style.display = 'none';
+      }
+
+      pantalla.addEventListener('click', activarInmersion);
+      document.body.appendChild(pantalla);
+    })();
+
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('gesturestart', function (e) {
+      e.preventDefault();
+    });
+  </script>
+</body>
+</html>
