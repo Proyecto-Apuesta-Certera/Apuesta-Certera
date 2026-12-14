@@ -14,7 +14,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #0a0a0a;
+      background: #0a0a1a;
       touch-action: none;
       overscroll-behavior: none;
       user-select: none;
@@ -23,7 +23,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     #pantalla-inmersion {
@@ -63,122 +63,88 @@
       padding: 0 20px;
     }
 
+    /* Escenario Frutiger Aero con fondo base #252569 */
     #escenario {
       position: relative;
       width: min(100vw, calc(100dvh * (16 / 9)));
       height: min(100dvh, calc(100vw * (9 / 16)));
-      background: radial-gradient(circle at center, #261f1b 0%, #120e0c 100%);
-      color: #f3e9dc;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(120, 175, 255, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 80% 82%, rgba(92, 130, 255, 0.24) 0%, transparent 50%),
+        linear-gradient(180deg, #34348a 0%, #252569 52%, #19194a 100%);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: clamp(18px, 4vh, 32px);
     }
 
+    /* Destello atmosférico superior estilo Aero */
+    #escenario::before {
+      content: "";
+      position: absolute;
+      top: -35%;
+      left: -10%;
+      width: 120%;
+      height: 65%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 72%);
+      pointer-events: none;
+    }
+
+    /* Rectángulo central #ff6868 con acabado cristal/gel Frutiger Aero */
+    #rectangulo-titulo {
+      position: relative;
+      z-index: 2;
+      padding: clamp(16px, 3vh, 26px) clamp(34px, 6vw, 68px);
+      border-radius: 26px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 136, 136, 0.96) 0%,
+        #ff6868 48%,
+        #e04b4b 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 14px 32px rgba(10, 10, 35, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75),
+        inset 0 -4px 10px rgba(145, 25, 25, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Reflejo glossy superior dentro del rectángulo */
+    #rectangulo-titulo::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      border-radius: 24px 24px 50% 50% / 24px 24px 14px 14px;
+      pointer-events: none;
+    }
+
+    /* Letras Apuesta Certera en color #e88134 */
     #titulo-principal {
-      font-size: clamp(26px, 4.5vw, 44px);
-      font-weight: normal;
-      letter-spacing: 3px;
+      position: relative;
+      z-index: 2;
+      font-size: clamp(26px, 4.6vw, 46px);
+      font-weight: 800;
+      letter-spacing: 2px;
       text-align: center;
-      margin-bottom: clamp(24px, 5vh, 42px);
-      color: #f3e9dc;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      color: #e88134;
+      -webkit-text-stroke: 1px rgba(255, 244, 224, 0.72);
+      text-shadow:
+        0 2px 0 rgba(120, 42, 8, 0.65),
+        0 4px 12px rgba(90, 20, 10, 0.45);
     }
 
     #fila-iconos {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      align-items: center;
-      justify-items: center;
-      padding: 0 8%;
-    }
-
-    .zona-izquierda {
-      width: 100%;
-      height: 1px;
-    }
-
-    .btn-icono {
-      background: rgba(243, 233, 220, 0.06);
-      border: 1px solid rgba(243, 233, 220, 0.25);
-      border-radius: 18px;
-      width: clamp(82px, 14vw, 124px);
-      height: clamp(82px, 14vw, 124px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: #f3e9dc;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn-icono:active {
-      transform: scale(0.93);
-      background: rgba(243, 233, 220, 0.14);
-      border-color: rgba(243, 233, 220, 0.55);
-    }
-
-    .btn-icono svg {
-      width: 44%;
-      height: 44%;
-      stroke: #f3e9dc;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .btn-icono span {
-      font-family: sans-serif;
-      font-size: clamp(11px, 1.4vw, 13px);
-      letter-spacing: 1px;
-      opacity: 0.85;
-    }
-  </style>
-</head>
-<body>
-
-  <main id="escenario">
-    <h1 id="titulo-principal">Apuesta Certera</h1>
-
-    <div id="fila-iconos">
-      <div class="zona-izquierda" aria-hidden="true"></div>
-
-      <button id="btn-poemas" class="btn-icono" type="button" aria-label="Poemas">
-        <svg viewBox="0 0 24 24">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          <line x1="9" y1="7" x2="16" y2="7"></line>
-          <line x1="9" y1="11" x2="16" y2="11"></line>
-          <line x1="9" y1="15" x2="13" y2="15"></line>
-        </svg>
-        <span>Poemas</span>
-      </button>
-
-      <button id="btn-audio" class="btn-icono" type="button" aria-label="Soliloquios">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-        </svg>
-        <span>Audio</span>
-      </button>
-    </div>
-  </main>
-
-  <script>
-    (function() {
-      const esTactilPrincipal = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      const esAgenteMovil = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      const esCelular = esTactilPrincipal || esAgenteMovil;
-
-      if (!esCelular) return;
-
-      const soportaFullscreen = document.fullscreenEnabled || document.webkitFullscreenEnabled;
-
-      function iniciarPantallaMovil() {
-        const pantalla = document.createElement
