@@ -23,6 +23,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
     }
 
     #pantalla-inmersion {
@@ -44,6 +45,7 @@
       margin: 0;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: none;
     }
 
     #pantalla-inmersion h1 {
@@ -65,235 +67,51 @@
       position: relative;
       width: min(100vw, calc(100dvh * (16 / 9)));
       height: min(100dvh, calc(100vw * (9 / 16)));
-      background: #161210;
+      background: radial-gradient(circle at center, #261f1b 0%, #120e0c 100%);
+      color: #f3e9dc;
       overflow: hidden;
-    }
-
-    #vista-principal {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, #261f1b 0%, #14100e 100%);
-      color: #f3e9dc;
-      font-family: Georgia, "Times New Roman", serif;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.45s ease;
     }
 
-    #vista-principal.visible {
+    #escenario.listo {
       opacity: 1;
     }
 
-    #vista-principal h2 {
-      font-size: clamp(22px, 3.5vw, 34px);
+    #titulo-principal {
+      font-size: clamp(26px, 4.5vw, 44px);
       font-weight: normal;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
-    #vista-principal p {
-      font-size: clamp(13px, 1.8vw, 16px);
-      opacity: 0.75;
-    }
-
-    #btn-repetir-intro {
-      position: absolute;
-      bottom: 14px;
-      right: 16px;
-      background: rgba(243, 233, 220, 0.12);
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: clamp(24px, 5vh, 42px);
       color: #f3e9dc;
-      border: 1px solid rgba(243, 233, 220, 0.3);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-family: sans-serif;
-      cursor: pointer;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     }
 
-    .capa-objeto {
-      position: absolute;
-      top: 0;
-      left: 0;
+    #fila-iconos {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      justify-items: center;
+      padding: 0 8%;
     }
 
-    #capa-sobre2 {
-      z-index: 10;
-      transition: opacity 0.8s ease;
-    }
-
-    #capa-sobre1 {
-      z-index: 20;
-      transition: transform 0.8s ease, opacity 0.8s ease;
-    }
-
-    #btn-sello-lacre {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 18%;
-      aspect-ratio: 1 / 1;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      z-index: 30;
-      transition: transform 0.25s ease, opacity 0.5s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    #btn-sello-lacre img {
+    .zona-izquierda {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+      height: 1px;
     }
 
-    #btn-sello-lacre:active {
-      transform: translate(-50%, -50%) scale(0.92);
-    }
-
-    .sello-roto {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(1.25) !important;
-      pointer-events: none;
-    }
-
-    .sobre-abierto {
-      opacity: 0;
-      transform: translateY(-10%);
-      pointer-events: none;
-    }
-
-    .sobre2-oculto {
-      opacity: 0;
-      pointer-events: none;
-    }
-  </style>
-</head>
-<body>
-
-  <main id="escenario">
-    <section id="vista-principal">
-      <h2>Apuesta Certera</h2>
-      <p>Edición Digital</p>
-      <button id="btn-repetir-intro" type="button">Repetir intro</button>
-    </section>
-
-    <img id="capa-sobre2" class="capa-objeto" src="./assets/img/sobre2.png" onerror="this.onerror=null;this.src='./assets/img/sobre2.svg';" alt="Interior del sobre">
-    <img id="capa-sobre1" class="capa-objeto" src="./assets/img/sobre1.png" onerror="this.onerror=null;this.src='./assets/img/sobre1.svg';" alt="Sobre cerrado">
-
-    <button id="btn-sello-lacre" type="button" aria-label="Romper sello de lacre">
-      <img src="./assets/img/sello-lacre.png" onerror="this.onerror=null;this.src='./assets/img/sello-lacre.svg';" alt="Sello de lacre">
-    </button>
-  </main>
-
-  <audio id="musica-fondo" loop preload="auto">
-    <source src="./assets/audio/musica.mp3" type="audio/mpeg">
-    <source src="./assets/audio/musica.wav" type="audio/wav">
-  </audio>
-
-  <script>
-    (function() {
-      const esTactilPrincipal = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      const esAgenteMovil = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      const esCelular = esTactilPrincipal || esAgenteMovil;
-
-      if (!esCelular) return;
-
-      const soportaFullscreen = document.fullscreenEnabled || document.webkitFullscreenEnabled;
-
-      function iniciarPantallaMovil() {
-        const pantalla = document.createElement('div');
-        pantalla.id = 'pantalla-inmersion';
-        pantalla.innerHTML = '<h1>TOCAR PARA ENTRAR</h1><p>El proyecto requiere pantalla completa</p>';
-
-        function activarInmersion() {
-          const elem = document.documentElement;
-          const pedirFullscreen = elem.requestFullscreen || elem.webkitRequestFullscreen;
-
-          if (pedirFullscreen) {
-            pedirFullscreen.call(elem).then(() => {
-              if (screen.orientation && screen.orientation.lock) {
-                screen.orientation.lock("landscape").catch(() => {});
-              }
-            }).catch(() => {});
-          }
-          pantalla.style.display = 'none';
-        }
-
-        pantalla.addEventListener('click', activarInmersion);
-        document.body.appendChild(pantalla);
-
-        if (soportaFullscreen) {
-          window.addEventListener('pointerdown', function() {
-            const enFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
-            if (pantalla.style.display === 'none' && !enFullscreen) {
-              activarInmersion();
-            }
-          }, true);
-        }
-      }
-
-      if (document.body) {
-        iniciarPantallaMovil();
-      } else {
-        window.addEventListener('DOMContentLoaded', iniciarPantallaMovil);
-      }
-    })();
-
-    document.addEventListener('touchstart', function (e) {
-      if (e.touches.length > 1) {
-        e.preventDefault();
-      }
-    }, { passive: false });
-
-    document.addEventListener('gesturestart', function (e) {
-      e.preventDefault();
-    });
-
-    const btnSello = document.getElementById('btn-sello-lacre');
-    const capaSobre1 = document.getElementById('capa-sobre1');
-    const capaSobre2 = document.getElementById('capa-sobre2');
-    const vistaPrincipal = document.getElementById('vista-principal');
-    const btnRepetirIntro = document.getElementById('btn-repetir-intro');
-    const musicaFondo = document.getElementById('musica-fondo');
-
-    let temporizadorIntro = null;
-
-    btnSello.addEventListener('click', function () {
-      btnSello.classList.add('sello-roto');
-      capaSobre1.classList.add('sobre-abierto');
-
-      musicaFondo.play().catch(function () {});
-
-      try {
-        localStorage.setItem('apuesta_intro_vista', 'true');
-      } catch (e) {}
-
-      clearTimeout(temporizadorIntro);
-      temporizadorIntro = setTimeout(function () {
-        capaSobre2.classList.add('sobre2-oculto');
-        vistaPrincipal.classList.add('visible');
-      }, 650);
-    });
-
-    btnRepetirIntro.addEventListener('click', function () {
-      clearTimeout(temporizadorIntro);
-      vistaPrincipal.classList.remove('visible');
-      capaSobre2.classList.remove('sobre2-oculto');
-      capaSobre1.classList.remove('sobre-abierto');
-      btnSello.classList.remove('sello-roto');
-    });
-  </script>
-</body>
-</html>
+    .btn-icono {
+      background: rgba(243, 233, 220, 0.06);
+      border: 1px solid rgba(243, 233, 220, 0.25);
+      border-radius: 18px;
+      width: clamp(82px, 14vw, 124px);
+      height: clamp(82px, 14vw, 124px);
+      display: flex;
+      flex-direction: column;
+      align
