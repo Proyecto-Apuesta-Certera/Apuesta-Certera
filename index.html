@@ -16,6 +16,7 @@
       overscroll-behavior: none;
       user-select: none;
       -webkit-user-select: none;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     #pantalla-inmersion {
@@ -35,10 +36,14 @@
     #pantalla-inmersion h1 { font-size: 24px; letter-spacing: 2px; text-align: center; padding: 0 20px; }
     #pantalla-inmersion p { font-size: 14px; opacity: 0.6; margin-top: 10px; text-align: center; padding: 0 20px; }
 
+    /* Escenario principal Frutiger Aero */
     #escenario {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, #35358f 0%, #252569 50%, #171747 100%);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(120, 175, 255, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 80% 82%, rgba(92, 130, 255, 0.24) 0%, transparent 50%),
+        linear-gradient(180deg, #35358f 0%, #252569 50%, #171747 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -48,20 +53,36 @@
     }
 
     #rectangulo-titulo {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(180deg, #ff8585 0%, #ff6868 50%, #e64c4c 100%);
-      border: 2px solid rgba(255, 255, 255, 0.7);
+      border: 2px solid rgba(255, 255, 255, 0.72);
       border-radius: 26px;
-      padding: 20px 48px;
+      padding: 20px 52px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.75);
       text-align: center;
     }
 
+    #rectangulo-titulo::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    /* Letras delgadas Handwriting en color negro */
     #titulo-principal {
+      position: relative;
+      z-index: 2;
       font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
       font-size: clamp(32px, 6vw, 58px);
       font-weight: 300;
-      color: #e88134;
-      text-shadow: 0 2px 6px rgba(90, 20, 10, 0.45);
+      color: #000000;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
       line-height: 1.1;
     }
 
@@ -72,11 +93,14 @@
       grid-template-columns: 1fr 1fr 1fr;
       align-items: center;
       justify-items: center;
+      gap: 12px;
     }
 
     .btn-icono {
-      width: 100px;
-      height: 100px;
+      position: relative;
+      overflow: hidden;
+      width: 104px;
+      height: 104px;
       border-radius: 24px;
       background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(120,165,255,0.18) 50%, rgba(40,65,170,0.3) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.6);
@@ -87,80 +111,36 @@
       justify-content: center;
       gap: 6px;
       color: #ffffff;
-      font-family: "Segoe UI", sans-serif;
       cursor: pointer;
+      transition: transform 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-icono::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 48%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 100%);
+      pointer-events: none;
     }
 
     .btn-icono:active { transform: scale(0.93); }
-    .btn-icono svg { width: 42px; height: 42px; stroke: #ffffff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .btn-icono span { font-size: 13px; font-weight: 600; }
-  </style>
-</head>
-<body>
+    .btn-icono svg { position: relative; z-index: 2; width: 42px; height: 42px; stroke: #ffffff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-icono span { position: relative; z-index: 2; font-size: 13px; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65); }
 
-  <main id="escenario">
-    <div id="rectangulo-titulo">
-      <h1 id="titulo-principal">Apuesta Certera</h1>
-    </div>
-
-    <div id="fila-iconos">
-      <div></div>
-
-      <button id="btn-poemas" class="btn-icono" type="button" aria-label="Poemas">
-        <svg viewBox="0 0 24 24">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          <line x1="9" y1="7" x2="16" y2="7"></line>
-          <line x1="9" y1="11" x2="16" y2="11"></line>
-          <line x1="9" y1="15" x2="13" y2="15"></line>
-        </svg>
-        <span>Poemas</span>
-      </button>
-
-      <button id="btn-audio" class="btn-icono" type="button" aria-label="Audio">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-        </svg>
-        <span>Audio</span>
-      </button>
-    </div>
-  </main>
-
-  <script>
-    (function() {
-      const esTactilPrincipal = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      const esAgenteMovil = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      if (!(esTactilPrincipal || esAgenteMovil)) return;
-
-      const pantalla = document.createElement('div');
-      pantalla.id = 'pantalla-inmersion';
-      pantalla.innerHTML = '<h1>TOCAR PARA ENTRAR</h1><p>El proyecto requiere pantalla completa</p>';
-
-      function activarInmersion() {
-        const elem = document.documentElement;
-        const pedir = elem.requestFullscreen || elem.webkitRequestFullscreen;
-        if (pedir) {
-          pedir.call(elem).then(() => {
-            if (screen.orientation && screen.orientation.lock) {
-              screen.orientation.lock("landscape").catch(() => {});
-            }
-          }).catch(() => {});
-        }
-        pantalla.style.display = 'none';
-      }
-
-      pantalla.addEventListener('click', activarInmersion);
-      document.body.appendChild(pantalla);
-    })();
-
-    document.addEventListener('touchstart', function (e) {
-      if (e.touches.length > 1) e.preventDefault();
-    }, { passive: false });
-
-    document.addEventListener('gesturestart', function (e) {
-      e.preventDefault();
-    });
-  </script>
-</body>
-</html>
+    /* ================= VISTA RUEDA DE POEMAS ================= */
+    #vista-rueda {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(120, 175, 255, 0.3) 0%, transparent 45%),
+        linear-gradient(180deg, #2e2e82 0%, #252569 55%, #151542 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px
